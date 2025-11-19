@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ClockApp" 
+             x:Class="ClockApp.MainPage" 
+             BackgroundColor="white"
+             Padding="30">
+    <!--всё, что начинается с local ищи в текущем проекте-->
+    <HorizontalStackLayout Spacing="50" HorizontalOptions="Center" VerticalOptions="Center"> <!--создает горизонтальный контейнер / растояние между эл-тами-->
+        <local:DigitView x:Name="H1"/> <!--первая цифра часов-->
+        <local:DigitView x:Name="H2"/> <!--вторая цифра часов-->
+        
+        <Label Text=":" FontSize="90" TextColor="black" FontAttributes="Bold"
+               VerticalOptions="Center" Opacity="{Binding ColonOpacity}"/> <!--Прозрачность равняется значению свойства ColonOpacity-->
+        
+        <local:DigitView x:Name="M1"/>
+        <local:DigitView x:Name="M2"/>
+
+        <Label Text=":" FontSize="90" TextColor="Black" FontAttributes="Bold"
+       VerticalOptions="Center"
+       Opacity="{Binding SecondColonOpacity}"/>
+
+        <local:DigitView x:Name="S1"/>
+        <local:DigitView x:Name="S2"/>
+        
+    </HorizontalStackLayout>
+</ContentPage>
